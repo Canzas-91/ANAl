@@ -1,7 +1,7 @@
 import styles from "./Header.module.css";
 import Icon from './Icon';
 export default function Header({
-  setHelp
+  setHelp, user, onAccount
 }) {
   return <header className={styles["header"]}>
           <div>
@@ -11,6 +11,6 @@ export default function Header({
           <button className={styles["help"]} onClick={() => setHelp(true)}>
             <Icon name="help" size={18} /> Помощь
           </button>
-          <div className={styles["avatar"]}>AN</div>
+          {user ? <button className={styles.avatar} onClick={onAccount} aria-label="Открыть профиль" title={user.name}>{user.name.split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase()}</button> : <button className={styles.login} onClick={onAccount}>Войти</button>}
         </header>;
 }

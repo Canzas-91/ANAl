@@ -1,0 +1,24 @@
+.layout { display: grid; grid-template-columns: minmax(360px, 46%) 1fr; min-height: 100svh; background: #fff; }
+.story { padding: 40px clamp(28px, 5vw, 80px); background: radial-gradient(ellipse at 10% 100%, #8051bc 0, transparent 65%), #302046; color: #fff; display: flex; flex-direction: column; }
+.brand { display: inline-flex; gap: 12px; align-items: center; font-size: 25px; font-weight: 700; width: fit-content; }
+.brand > span { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 11px; background: #a17bdb; }
+.storyBody { margin: auto 0; padding: 60px 0; }
+.eyebrow { font-size: 11px; letter-spacing: 2px; color: #cbb3e6; }
+.story h1 { margin: 22px 0; font-size: clamp(30px, 3.2vw, 48px); line-height: 1.2; letter-spacing: -1.5px; font-weight: 550; }
+.story em { font-style: normal; color: #c9a8f4; }
+.story p { color: #c1b2ce; font-size: 16px; line-height: 1.8; max-width: 430px; }
+.preview { margin: 35px 0 28px; padding: 22px; background: #ffffff09; border: 1px solid #ffffff20; border-radius: 16px; transform: rotate(-2deg); }
+.previewTitle, .previewFooter { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: #d3bee8; }
+.previewTitle span:last-child { color: #ad94c4; font-size: 10px; }
+.bars { display: flex; height: 115px; gap: 7px; align-items: end; margin: 25px 0 16px; border-bottom: 1px solid #ffffff20; }
+.bars i { flex: 1; background: linear-gradient(#c8a8f3, #a281ca70); border-radius: 4px 4px 0 0; }
+.previewFooter { color: #ad94c4; font-size: 10px; }
+.story ul { padding: 0; margin: 24px 0 0; list-style: none; display: grid; gap: 15px; }
+.story li { display: flex; align-items: center; gap: 10px; color: #ddcee9; font-size: 14px; }
+.story li svg { color: #b99adf; }
+.storyFooter { color: #b39ac9; font-size: 12px; }
+.main { min-width: 0; display: flex; flex-direction: column; padding: 36px clamp(24px, 6vw, 100px); }
+.back { align-self: flex-end; color: #8d7e9c; font-size: 14px; }
+.content { width: 100%; max-width: 420px; margin: auto; padding: 48px 0; }
+.footer { display: flex; align-items: center; justify-content: center; gap: 7px; color: #aaa0b5; font-size: 12px; }
+@media (max-width: 850px) { .layout { grid-template-columns: 1fr; } .story { padding: 24px; } .storyBody, .storyFooter { display: none; } .main { padding: 24px; min-height: calc(100svh - 87px); } .content { padding: 36px 0; } }

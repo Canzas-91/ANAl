@@ -1,0 +1,9 @@
+.eyebrow { display: block; color: #9576bb; font-size: 11px; letter-spacing: 2px; margin-bottom: 14px; }
+.title { font-size: 32px; letter-spacing: -1px; font-weight: 600; }
+.subtitle { margin-top: 12px; color: #9c90a6; font-size: 15px; line-height: 1.7; }
+.form { display: grid; gap: 21px; margin-top: 30px; }
+.primary { width: 100%; padding: 14px 20px; border-radius: 9px; background: #8056d9; color: white; font-size: 15px; font-weight: 550; }
+.switch { margin-top: 24px; text-align: center; color: #9c90a6; font-size: 14px; }
+.switch a { color: #8056d9; font-weight: 550; margin-left: 4px; }
+.notice { margin-top: 25px; padding: 13px 15px; border: 1px solid #ebe4f4; background: #faf8fd; color: #9b8ba9; border-radius: 8px; font-size: 12px; line-height: 1.7; }
+.error { padding: 12px; border-radius: 8px; background: #fff0f2; color: #b2465c; font-size: 14px; }

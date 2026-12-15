@@ -16,7 +16,7 @@ import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
 import { useMemo, useState } from "react";
 import { analyze, correlation, demo, parseCSV } from "./analysis";
-function App() {
+function App({ user, onAccount }) {
   const [data, setData] = useState(demo),
     [filename, setFilename] = useState("customers.csv"),
     [tab, setTab] = useState("Обзор"),
@@ -96,7 +96,7 @@ function App() {
   return <div className={styles["app"]}>
       <Sidebar onOverview={() => setTab("Обзор")} onDemo={loadDemo} onHelp={() => setHelp(true)} />
       <div className={styles["main-shell"]}>
-        <Header setHelp={setHelp} />
+        <Header setHelp={setHelp} user={user} onAccount={onAccount} />
         <main className={styles["main"]}>
           <PageHeading />
           <UploadZone onUpload={upload} busy={busy} />

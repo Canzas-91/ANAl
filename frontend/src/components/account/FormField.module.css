@@ -1,0 +1,9 @@
+.field { display: grid; gap: 9px; }
+.field label { font-size: 14px; font-weight: 550; color: #51465f; }
+.control { position: relative; }
+.control input { width: 100%; padding: 14px 15px; border: 1px solid #e4dfea; border-radius: 9px; background: #fff; color: #33293e; font-size: 16px; transition: border-color .2s; }
+.control input::placeholder { color: #b6aebe; }
+.control input:hover { border-color: #bca7dc; }
+.control .password { padding-right: 90px; }
+.toggle { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: transparent; color: #825ac7; font-size: 12px; padding: 6px; }
+.field small { color: #968b9f; font-size: 12px; line-height: 1.6; }
