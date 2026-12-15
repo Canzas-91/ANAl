@@ -1,0 +1,106 @@
+
+
+.dataset-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 32px 0 25px
+}
+
+.dataset-name {
+  display: flex;
+  gap: 12px;
+  align-items: center
+}
+
+.file-icon {
+  width: 40px;
+  height: 44px;
+  background: white;
+  border: 1px solid #e5e3ec;
+  border-radius: 9px;
+  color: #8b70bc;
+  display: grid;
+  place-items: center
+}
+
+.dataset-name h2 {
+  font-size: 17px;
+  font-weight: 600;
+  display: flex;
+  gap: 12px;
+  align-items: center
+}
+
+.tag {
+  font-size: 9px;
+  font-weight: 500;
+  background: #efedf5;
+  color: #9790a7;
+  padding: 4px 8px;
+  border-radius: 4px
+}
+
+.dataset-name p {
+  font-size: 10px;
+  color: #a09aa9;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px
+}
+
+.green-dot {
+  background: #6db99b;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%
+}
+
+.outline {
+  padding: 9px 13px;
+  background: #fff;
+  border: 1px solid #e3e1e9;
+  color: #777081;
+  border-radius: 6px;
+  font-size: 11px
+}
+@media(max-width:800px){
+
+.dataset-name h2 {
+  font-size: 15px
+}
+
+.dataset-name .tag {
+  display: none
+}}
+@media(max-width:500px){
+
+.dataset-heading {
+  gap: 10px
+}
+
+.dataset-name {
+  gap: 8px
+}
+
+.dataset-name h2 {
+  font-size: 13px;
+  max-width: 160px;
+  overflow-wrap: anywhere
+}
+
+.dataset-name p {
+  font-size: 9px;
+  flex-wrap: wrap
+}
+
+.dataset-heading .outline {
+  font-size: 10px;
+  padding: 8px
+}
+
+.file-icon {
+  display: none
+}}
+

@@ -1,0 +1,121 @@
+
+
+.panel {
+  background: #fff;
+  border: 1px solid #e9e7ef;
+  border-radius: 10px;
+  overflow: hidden
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 23px;
+  gap: 15px
+}
+
+.panel h2 {
+  font-size: 14px;
+  font-weight: 600
+}
+
+.panel-heading p {
+  font-size: 10px;
+  color: #a39bac;
+  margin-top: 7px
+}
+
+.panel select {
+  font-size: 10px
+}
+
+.table-scroll {
+  overflow: auto
+}
+
+.table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  text-align: left;
+  font-size: 11px
+}
+
+.table-scroll thead {
+  background: #faf9fc;
+  color: #a39aad;
+  font-size: 10px
+}
+
+.table-scroll th {
+  font-weight: 500
+}
+
+.table-scroll th,.table-scroll td {
+  padding: 14px 23px;
+  border-bottom: 1px solid #f0edf5
+}
+
+.table-scroll tbody tr:last-child td {
+  border-bottom: 0
+}
+
+.table-scroll td {
+  color: #8d839b
+}
+
+.table-scroll td strong {
+  color: #70667e;
+  font-size: 11px;
+  font-weight: 500
+}
+
+.empty {
+  padding: 40px;
+  text-align: center;
+  color: #9a8da8
+}
+
+.matrix-note {
+  padding: 22px;
+  color: #968ba3;
+  font-size: 12px
+}
+
+.correlations td {
+  text-align: center;
+  color: #463357;
+  border: 4px solid white;
+  padding: 22px
+}
+@media(min-width:1500px){
+
+.panel h2 {
+  font-size: 16px
+}
+
+.table-scroll table {
+  font-size: 13px
+}}
+@media(max-width:1150px){
+
+.table-scroll th,.table-scroll td {
+  padding: 14px 16px
+}}
+@media(max-width:800px){
+
+.panel h2 {
+  font-size: 15px
+}}
+@media(max-width:500px){
+
+.panel-heading {
+  padding: 18px 15px;
+  flex-wrap: wrap
+}
+
+.panel-heading p {
+  font-size: 11px
+}}
+

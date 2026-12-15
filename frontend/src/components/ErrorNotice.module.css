@@ -1,0 +1,18 @@
+
+
+.error {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff0f2;
+  color: #b2465c;
+  padding: 12px 18px;
+  border-radius: 8px;
+  margin-top: 12px
+}
+
+.error button {
+  background: none;
+  color: inherit
+}
+

@@ -1,0 +1,25 @@
+
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  color: #b4acbf;
+  font-size: 9px;
+  padding: 24px 0 0
+}
+
+.footer>span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px
+}
+@media(max-width:500px){
+
+.footer {
+  font-size: 9px
+}
+
+.footer>span:last-child {
+  display: none
+}}
+

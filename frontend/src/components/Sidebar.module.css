@@ -1,0 +1,168 @@
+
+
+.sidebar {
+  width: 232px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: white;
+  border-right: 1px solid #eaeaf0;
+  padding: 32px 18px;
+  display: flex;
+  flex-direction: column
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -1px;
+  padding: 0 12px
+}
+
+.brand>span:last-child {
+  color: #7b55d9
+}
+
+.brand-icon {
+  background: #7954d8;
+  color: white;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  margin-right: 10px
+}
+
+.workspace {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #a09dab;
+  margin: 51px 14px 17px
+}
+
+.navigation {
+  display: grid;
+  gap: 8px
+}
+
+.navigation button {
+  padding: 13px 14px;
+  justify-content: flex-start;
+  background: none;
+  color: #858191;
+  border-radius: 8px;
+  font-size: 13px
+}
+
+.navigation .active {
+  color: #7754ce;
+  background: #f0eafa;
+  font-weight: 650
+}
+
+.nav-badge {
+  font-size: 9px;
+  margin-left: auto;
+  border: 1px solid #e4e1ea;
+  border-radius: 4px;
+  padding: 2px 4px
+}
+
+.side-card {
+  margin-top: auto;
+  background: linear-gradient(130deg,#f6f2fd,#faf9fe);
+  padding: 19px 15px;
+  border: 1px solid #eeE8f8;
+  border-radius: 10px
+}
+
+.soft-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a68d4;
+  background: #f2ecfc;
+  border-radius: 8px;
+  width: 33px;
+  height: 33px
+}
+
+.side-card h3 {
+  font-size: 13px;
+  margin: 14px 0 8px
+}
+
+.side-card p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #8f889d
+}
+
+.side-card button {
+  background: none;
+  color: #7e59c8;
+  padding: 15px 0 0;
+  font-size: 12px
+}
+
+.side-bottom {
+  display: flex;
+  gap: 8px;
+  color: #94909f;
+  margin: 26px 4px 0;
+  font-size: 10px;
+  align-items: center
+}
+
+.side-bottom small {
+  display: block;
+  color: #b1adba;
+  font-size: 10px;
+  margin-top: 5px
+}
+@media(max-width:1150px){
+
+.sidebar {
+  width: 195px;
+  padding: 28px 12px
+}}
+@media(max-width:800px){
+
+.sidebar {
+  width: 74px;
+  padding: 24px 12px
+}
+
+.brand {
+  padding: 0;
+  font-size: 0
+}
+
+.brand-icon {
+  margin: 0;
+  width: 46px;
+  height: 42px
+}
+
+.workspace,.side-card,.side-bottom,.nav-badge {
+  display: none
+}
+
+.navigation {
+  margin-top: 35px
+}
+
+.navigation button {
+  font-size: 0;
+  padding: 12px;
+  gap: 0
+}}
+@media(max-width:500px){
+
+.sidebar {
+  display: none
+}}
+

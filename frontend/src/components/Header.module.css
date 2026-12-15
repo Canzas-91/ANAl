@@ -1,0 +1,78 @@
+
+
+.header {
+  height: 77px;
+  background: #fff;
+  border-bottom: 1px solid #eaeaf0;
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  gap: 24px;
+  color: #96909f;
+  font-size: 12px
+}
+
+.header div:first-child {
+  flex: 1
+}
+
+.header div:first-child span {
+  padding: 0 14px;
+  color: #c5c1ce
+}
+
+.header strong {
+  font-weight: 500;
+  color: #615b6d
+}
+
+.help {
+  background: none;
+  color: #8b8596;
+  font-size: 12px
+}
+
+.avatar {
+  background: #eee9f8;
+  color: #815bc9;
+  border: 4px solid #f7f4fc;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 650
+}
+@media(max-width:1150px){
+
+.header {
+  padding: 0 24px
+}}
+@media(max-width:800px){
+
+.header {
+  font-size: 10px
+}}
+@media(max-width:500px){
+
+.header {
+  height: 58px;
+  padding: 0 16px;
+  gap: 8px
+}
+
+.header div:first-child span {
+  padding: 0 7px
+}
+
+.help {
+  font-size: 0;
+  gap: 0
+}
+
+.avatar {
+  width: 30px;
+  height: 30px
+}}
+
