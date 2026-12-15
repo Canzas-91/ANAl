@@ -104,3 +104,25 @@
   height: 40px
 }}
 
+
+.delimiter {
+  display: grid;
+  gap: 5px;
+  margin-left: auto;
+  font-size: 11px;
+  color: #655474;
+}
+
+.delimiter select {
+  max-width: 100%;
+  border: 1px solid #cdbfe6;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #fff;
+  color: #392850;
+  font: inherit;
+}
+
+.delimiter + .primary {
+  margin-left: 0;
+}

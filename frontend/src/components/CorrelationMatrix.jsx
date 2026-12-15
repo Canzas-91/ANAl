@@ -3,7 +3,8 @@ import { fmt } from '../utils/format';
 import { correlation } from '../analysis';
 export default function CorrelationMatrix({
   numeric,
-  data
+  data,
+  correlations
 }) {
   return <section className={styles["panel"]}>
               <div className={styles["panel-heading"]}>
@@ -24,10 +25,10 @@ export default function CorrelationMatrix({
                     </tr>
                   </thead>
                   <tbody>
-                    {numeric.map(a => <tr key={a.name}>
+                    {numeric.map((a, row) => <tr key={a.name}>
                         <th>{a.name}</th>
-                        {numeric.map(b => {
-              const r = correlation(data.rows, a.index, b.index);
+                        {numeric.map((b, col) => {
+              const r = correlations ? correlations[row].values[col].value : correlation(data.rows, a.index, b.index);
               return <td key={b.name} style={{
                 background: r === null ? "#f5f5f8" : r >= 0 ? `rgba(119,87,224,${0.07 + Math.abs(r) * 0.65})` : `rgba(48,154,172,${0.07 + Math.abs(r) * 0.65})`
               }}>

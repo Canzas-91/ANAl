@@ -15,7 +15,7 @@ export default function AuthLayout({ children }) {
             <div className={styles.bars}>{[18, 30, 45, 59, 78, 91, 100, 87, 72, 55, 39, 23].map((height, i) => <i key={i} style={{ height: `${height}%` }} />)}</div>
             <div className={styles.previewFooter}><span>Меньше рутины</span><span>Больше открытий</span></div>
           </div>
-          <ul>{['Статистика и графики за секунды', 'Пропуски, выбросы и скрытые связи', 'Ваши CSV обрабатываются в браузере'].map(text => <li key={text}><Icon name="check" size={17} />{text}</li>)}</ul>
+          <ul>{['Статистика и графики за секунды', 'Пропуски, выбросы и скрытые связи', 'CSV обрабатываются без хранения'].map(text => <li key={text}><Icon name="check" size={17} />{text}</li>)}</ul>
         </div>
         <div className={styles.storyFooter}>AutoEDA · Пространство для ваших открытий</div>
       </aside>

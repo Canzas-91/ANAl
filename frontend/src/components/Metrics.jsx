@@ -2,7 +2,7 @@ import styles from "./Metrics.module.css";
 import Icon from './Icon';
 import { fmt } from '../utils/format';
 export default function Metrics({
-  data,
+  rowCount,
   columns,
   numeric,
   missing,
@@ -12,7 +12,7 @@ export default function Metrics({
   return <div className={styles["metrics"]}>
             {[{
       label: "Всего строк",
-      value: data.rows.length,
+      value: rowCount,
       sub: "наблюдений в датасете",
       icon: "file",
       color: "purple"

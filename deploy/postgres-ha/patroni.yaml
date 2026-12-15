@@ -1,0 +1,64 @@
+scope: autoeda
+namespace: /autoeda/postgres/
+
+restapi:
+  listen: 0.0.0.0:8008
+
+etcd3:
+  hosts:
+    - etcd-a:2379
+    - etcd-b:2379
+    - etcd-c:2379
+
+bootstrap:
+  initdb:
+    - encoding: UTF8
+    - locale: C.UTF-8
+    - data-checksums
+    - auth-local: scram-sha-256
+    - auth-host: scram-sha-256
+  dcs:
+    ttl: 20
+    loop_wait: 3
+    retry_timeout: 5
+    primary_start_timeout: 0
+    check_timeline: true
+    maximum_lag_on_failover: 1048576
+    synchronous_mode: true
+    synchronous_node_count: 1
+    # Keep accepting writes when the surviving node is temporarily alone.
+    synchronous_mode_strict: false
+    postgresql:
+      use_pg_rewind: true
+      use_slots: true
+      parameters:
+        synchronous_commit: remote_apply
+        password_encryption: scram-sha-256
+        shared_buffers: 32MB
+        max_connections: 48
+        max_slot_wal_keep_size: 256MB
+        wal_keep_size: 64MB
+        wal_log_hints: "on"
+  post_bootstrap: /usr/local/bin/autoeda-post-bootstrap
+
+postgresql:
+  listen: 0.0.0.0:5432
+  data_dir: /var/lib/postgresql/data/pgdata
+  pgpass: /tmp/autoeda-patroni.pgpass
+  basebackup:
+    checkpoint: fast
+  authentication:
+    superuser:
+      username: autoeda_owner
+    replication:
+      username: autoeda_repl
+  parameters:
+    unix_socket_directories: /var/run/postgresql
+  pg_hba:
+    - local all all scram-sha-256
+    - host replication autoeda_repl all scram-sha-256
+    - host all autoeda_owner all scram-sha-256
+    - host autoeda autoeda_app all scram-sha-256
+
+watchdog:
+  mode: "off"

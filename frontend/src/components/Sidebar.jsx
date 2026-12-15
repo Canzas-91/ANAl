@@ -32,7 +32,7 @@ export default function Sidebar({ onOverview, onDemo, onHelp }) {
         <div className={styles["side-bottom"]}>
           <Icon name="shield" />
           <div>
-            Данные под вашим контролем<small>Обработка в браузере</small>
+            Данные под вашим контролем<small>CSV без хранения</small>
           </div>
         </div>
       </aside>;

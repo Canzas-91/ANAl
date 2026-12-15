@@ -4,7 +4,7 @@ export default function ColumnTable({
   tab,
   columns,
   filename,
-  data
+  rowCount
 }) {
   return <section className={styles.panel}>
               <div className={styles["panel-heading"]}>
@@ -48,7 +48,7 @@ export default function ColumnTable({
                         <td>{fmt(c.unique)}</td>
                         <td>
                           <span className={c.missing ? styles["warning"] : styles["muted"]}>
-                            {c.missing ? `${c.missing} (${fmt(c.missing / data.rows.length * 100)}%)` : "—"}
+                            {c.missing ? `${c.missing} (${fmt(c.missing / rowCount * 100)}%)` : "—"}
                           </span>
                         </td>
                         <td>{fmt(c.mean)}</td>
@@ -59,10 +59,10 @@ export default function ColumnTable({
                           <div className={styles["completeness"]}>
                             <div>
                               <span style={{
-                    width: `${100 - c.missing / data.rows.length * 100}%`
+                    width: `${100 - c.missing / rowCount * 100}%`
                   }} />
                             </div>
-                            {fmt(100 - c.missing / data.rows.length * 100)}%
+                            {fmt(100 - c.missing / rowCount * 100)}%
                           </div>
                         </td>
                       </tr>)}

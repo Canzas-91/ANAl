@@ -1,0 +1,144 @@
+# The default local stack adds synchronized PostgreSQL and automatic failover.
+x-etcd: &etcd
+  image: quay.io/coreos/etcd:v3.6.17@sha256:316f5d367455f75a327f9dc72f669cbf645651859fa2e272f692a1f2dee6f5c9
+  entrypoint: ["/usr/local/bin/etcd"]
+  command:
+    - --data-dir=/etcd-data/state
+    - --listen-client-urls=http://0.0.0.0:2379
+    - --listen-peer-urls=http://0.0.0.0:2380
+    - --initial-cluster=etcd-a=http://etcd-a:2380,etcd-b=http://etcd-b:2380,etcd-c=http://etcd-c:2380
+    - --initial-cluster-token=autoeda-local
+    - --initial-cluster-state=new
+    - --auto-compaction-retention=1h
+    - --quota-backend-bytes=134217728
+  restart: unless-stopped
+  networks: [coordination]
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  mem_limit: 96m
+  healthcheck:
+    test: ["CMD", "/usr/local/bin/etcdctl", "--command-timeout=2s", "endpoint", "health"]
+    interval: 5s
+    timeout: 3s
+    retries: 12
+
+x-patroni: &patroni
+  image: autoeda-postgres-ha:local
+  build:
+    context: ./deploy
+    dockerfile: postgres-ha/Dockerfile
+  restart: unless-stopped
+  depends_on:
+    etcd-a: { condition: service_started }
+    etcd-b: { condition: service_started }
+    etcd-c: { condition: service_started }
+  secrets: [db_owner_password, db_app_password, db_replication_password, patroni_admin_password]
+  networks: [postgres_cluster, coordination]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  mem_limit: 288m
+  stop_grace_period: 35s
+  healthcheck:
+    test:
+      - CMD
+      - /opt/patroni/bin/python
+      - -c
+      - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8008/health', timeout=2).close()"
+    interval: 5s
+    timeout: 3s
+    retries: 18
+
+x-database-router: &database-router
+  image: haproxy:3.2-alpine@sha256:eafff59d618230cbbfac285637a1d4e8320b44f36d5fafde41926e86b2bb126e
+  restart: unless-stopped
+  depends_on:
+    pg-a: { condition: service_started }
+    pg-b: { condition: service_started }
+  command: ["haproxy", "-W", "-db", "-f", "/usr/local/etc/haproxy/haproxy.cfg"]
+  volumes: [./deploy/postgres-ha/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro]
+  networks: [database, postgres_cluster]
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  mem_limit: 64m
+  healthcheck:
+    test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8404/"]
+    interval: 3s
+    timeout: 2s
+    retries: 30
+
+services:
+  db:
+    profiles: [single-db]
+
+  api:
+    environment: { DB_HOST: "db-router,db-router-replica" }
+
+  api-replica:
+    environment: { DB_HOST: "db-router,db-router-replica" }
+
+  migrate:
+    depends_on: !override
+      db-router: { condition: service_started }
+      db-router-replica: { condition: service_started }
+    environment: { DB_HOST: "db-router,db-router-replica" }
+
+  etcd-a:
+    <<: *etcd
+    environment:
+      ETCD_NAME: etcd-a
+      ETCD_ADVERTISE_CLIENT_URLS: http://etcd-a:2379
+      ETCD_INITIAL_ADVERTISE_PEER_URLS: http://etcd-a:2380
+    volumes: [etcd_a:/etcd-data]
+
+  etcd-b:
+    <<: *etcd
+    environment:
+      ETCD_NAME: etcd-b
+      ETCD_ADVERTISE_CLIENT_URLS: http://etcd-b:2379
+      ETCD_INITIAL_ADVERTISE_PEER_URLS: http://etcd-b:2380
+    volumes: [etcd_b:/etcd-data]
+
+  etcd-c:
+    <<: *etcd
+    environment:
+      ETCD_NAME: etcd-c
+      ETCD_ADVERTISE_CLIENT_URLS: http://etcd-c:2379
+      ETCD_INITIAL_ADVERTISE_PEER_URLS: http://etcd-c:2380
+    volumes: [etcd_c:/etcd-data]
+
+  pg-a:
+    <<: *patroni
+    environment: { PATRONI_NAME: pg-a }
+    volumes: [pg_a:/var/lib/postgresql/data]
+
+  pg-b:
+    <<: *patroni
+    environment: { PATRONI_NAME: pg-b }
+    volumes: [pg_b:/var/lib/postgresql/data]
+
+  db-router:
+    <<: *database-router
+
+  db-router-replica:
+    <<: *database-router
+
+networks:
+  postgres_cluster:
+    internal: true
+  coordination:
+    internal: true
+
+volumes:
+  pg_a:
+  pg_b:
+  etcd_a:
+  etcd_b:
+  etcd_c:
+
+secrets:
+  db_replication_password:
+    file: ${AUTOEDA_SECRETS_DIR:-.secrets}/db_replication_password
+  patroni_admin_password:
+    file: ${AUTOEDA_SECRETS_DIR:-.secrets}/patroni_admin_password

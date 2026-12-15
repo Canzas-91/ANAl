@@ -4,7 +4,7 @@ export default function Footer() {
   return <footer className={styles["footer"]}>
             <span>
               <Icon name="shield" size={15} />
-              Ваши данные не покидают браузер
+              CSV обрабатывается без сохранения на сервере
             </span>
             <span>Меньше рутины. Больше открытий.</span>
           </footer>;

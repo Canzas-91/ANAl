@@ -1,0 +1,6 @@
+.secrets/
+.env
+backups/
+.DS_Store
+
+__pycache__/

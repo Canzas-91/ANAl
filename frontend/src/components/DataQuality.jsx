@@ -3,7 +3,7 @@ import Icon from './Icon';
 import { fmt } from '../utils/format';
 export default function DataQuality({
   quality,
-  data,
+  rowCount,
   columns,
   missing
 }) {
@@ -33,7 +33,7 @@ export default function DataQuality({
                     <p>
                       <i className={styles["purple-dot"]} />
                       Заполнено{" "}
-                      <b>{fmt(data.rows.length * columns.length - missing)}</b>
+                      <b>{fmt(rowCount * columns.length - missing)}</b>
                     </p>
                     <p>
                       <i className={styles["gray-dot"]} />

@@ -8,7 +8,9 @@ export default function DataTable({
   data,
   shown,
   page,
-  filtered
+  filtered,
+  preview,
+  previewMessage
 }) {
   return <section className={styles["panel"]}>
               <div className={styles["panel-heading"]}>
@@ -24,6 +26,7 @@ export default function DataTable({
         }} />
                 </label>
               </div>
+              {preview && <p role="status" className={styles["empty"]}>{previewMessage}</p>}
               <div className={styles["table-scroll"]}>
                 <table>
                   <thead>
@@ -44,7 +47,7 @@ export default function DataTable({
                 {!shown.length && <p className={styles["empty"]}>Ничего не найдено</p>}
               </div>
               <div className={styles["pagination"]}>
-                <span>Найдено строк: {fmt(filtered.length)}</span>
+                <span>{preview ? "Строк в предпросмотре" : "Найдено строк"} · {fmt(filtered.length)}</span>
                 <div>
                   <button className={styles["outline"]} disabled={!page} onClick={() => setPage(page - 1)}>
                     Назад

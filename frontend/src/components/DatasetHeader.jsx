@@ -4,7 +4,7 @@ import { fmt } from '../utils/format';
 export default function DatasetHeader({
   filename,
   isDemo,
-  data,
+  rowCount,
   columns,
   download
 }) {
@@ -22,7 +22,7 @@ export default function DatasetHeader({
                 </h2>
                 <p>
                   <span className={styles["green-dot"]} />
-                  Анализ завершён <span>·</span> {fmt(data.rows.length)} строк,{" "}
+                  Анализ завершён <span>·</span> {fmt(rowCount)} строк,{" "}
                   {columns.length} столбцов
                 </p>
               </div>
