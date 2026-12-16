@@ -1,0 +1,122 @@
+name: autoeda
+
+x-database-settings: &database-settings
+  APP_ENV: development
+  DB_HOST: db
+  DB_NAME: autoeda
+  DB_SSLMODE: disable
+
+x-api: &api
+  image: autoeda-api:local
+  build: ./backend
+  restart: unless-stopped
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+  environment: &api-environment
+    <<: *database-settings
+    APP_ORIGIN: ${AUTOEDA_ORIGIN:-http://localhost:${AUTOEDA_PORT:-8082}}
+    TRUST_GATEWAY: "true"
+    DB_USER: autoeda_app
+    DB_PASSWORD_FILE: /run/secrets/db_app_password
+    DB_MAX_CONNS: "10"
+    GOMEMLIMIT: 384MiB
+  secrets: [db_app_password]
+  networks: [application, database]
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  stop_grace_period: 32s
+  pids_limit: 80
+  mem_limit: 512m
+  healthcheck:
+    test: ["CMD", "/autoeda", "healthcheck"]
+    interval: 10s
+    timeout: 3s
+    retries: 3
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: autoeda
+      POSTGRES_USER: autoeda_owner
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_owner_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    secrets: [db_owner_password, db_app_password]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./deploy/provision-role.sh:/docker-entrypoint-initdb.d/10-provision-role.sh:ro
+    networks: [database]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U autoeda_owner -d autoeda"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    stop_grace_period: 30s
+
+  migrate:
+    image: autoeda-api:local
+    build: ./backend
+    command: ["migrate"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *database-settings
+      DB_USER: autoeda_owner
+      DB_PASSWORD_FILE: /run/secrets/db_owner_password
+      DB_MAX_CONNS: "2"
+    secrets: [db_owner_password]
+    networks: [database]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+  api:
+    <<: *api
+
+  api-replica:
+    <<: *api
+
+  gateway:
+    image: autoeda-gateway:local
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${AUTOEDA_PORT:-8082}:8080"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - gateway_data:/data
+      - gateway_config:/config
+    networks: [application, edge]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp]
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:2016/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    stop_grace_period: 32s
+
+networks:
+  edge:
+  application:
+    internal: true
+  database:
+    internal: true
+
+volumes:
+  postgres_data:
+  gateway_data:
+  gateway_config:
+
+secrets:
+  db_owner_password:
+    file: ${AUTOEDA_SECRETS_DIR:-.secrets}/db_owner_password
+  db_app_password:
+    file: ${AUTOEDA_SECRETS_DIR:-.secrets}/db_app_password

@@ -1,0 +1,7 @@
+*
+!provision-role.sh
+!postgres-ha/
+!postgres-ha/Dockerfile
+!postgres-ha/entrypoint.sh
+!postgres-ha/post-bootstrap.sh
+!postgres-ha/patroni.yaml

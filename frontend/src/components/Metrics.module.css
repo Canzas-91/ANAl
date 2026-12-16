@@ -1,0 +1,120 @@
+
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 17px;
+  margin-bottom: 22px
+}
+
+.metric {
+  padding: 19px 20px;
+  background: #fff;
+  border: 1px solid #e9e7ef;
+  border-radius: 10px;
+  box-shadow: 0 2px 3px #24183e02
+}
+
+.metric>div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #928b9c;
+  gap: 5px
+}
+
+.metric-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px
+}
+
+.purple {
+  color: #8f65d9;
+  background: #f3eefb
+}
+
+.blue {
+  color: #6d93cd;
+  background: #edf3fc
+}
+
+.orange {
+  color: #d2a05a;
+  background: #fcf4e8
+}
+
+.pink {
+  color: #cc84a4;
+  background: #fceff5
+}
+
+.metric strong {
+  display: block;
+  font-size: 29px;
+  font-weight: 600;
+  margin: 7px 0;
+  letter-spacing: -.7px
+}
+
+.metric small {
+  font-size: 10px;
+  color: #aba4b4
+}
+@media(min-width:1500px){
+
+.metric>div {
+  font-size: 13px
+}
+
+.metric small {
+  font-size: 12px
+}}
+@media(max-width:1150px){
+
+.metrics {
+  gap: 10px
+}
+
+.metric {
+  padding: 15px 12px
+}
+
+.metric>div {
+  font-size: 10px
+}
+
+.metric-icon {
+  width: 25px;
+  height: 25px
+}}
+@media(max-width:800px){
+
+.metrics {
+  grid-template-columns: repeat(2,1fr)
+}
+
+.metric>div {
+  font-size: 12px
+}
+
+.metric small {
+  font-size: 11px
+}}
+@media(max-width:500px){
+
+.metric strong {
+  font-size: 28px
+}
+
+.metric>div {
+  font-size: 10px
+}
+
+.metric small {
+  font-size: 9px
+}}
+

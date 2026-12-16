@@ -1,0 +1,59 @@
+
+
+.app {
+  display: flex;
+  min-height: 100vh
+}
+
+.main-shell {
+  margin-left: 232px;
+  width: calc(100% - 232px)
+}
+
+.main {
+  max-width: 1580px;
+  padding: 38px 40px 20px;
+  margin: auto
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 22px;
+  margin-bottom: 22px
+}
+@media(max-width:1150px){
+
+.main-shell {
+  margin-left: 195px;
+  width: calc(100% - 195px)
+}
+
+.main {
+  padding: 30px 24px
+}
+
+.chart-grid {
+  gap: 15px
+}}
+@media(max-width:800px){
+
+.main-shell {
+  margin-left: 74px;
+  width: calc(100% - 74px)
+}
+
+.chart-grid {
+  grid-template-columns: 1fr
+}}
+@media(max-width:500px){
+
+.main-shell {
+  margin-left: 0;
+  width: 100%
+}
+
+.main {
+  padding: 25px 16px 16px
+}}
+

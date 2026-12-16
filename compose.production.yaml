@@ -1,0 +1,45 @@
+# Combined with compose.yaml. Production uses an externally provisioned PostgreSQL cluster.
+x-production-database: &production-database
+  APP_ENV: production
+  DB_HOST: ${AUTOEDA_DB_HOST:?Set the PostgreSQL primary endpoint}
+  DB_PORT: ${AUTOEDA_DB_PORT:-5432}
+  DB_SSLMODE: verify-full
+  DB_SSLROOTCERT: /run/secrets/db_ca
+
+x-production-api: &production-api
+  environment:
+    <<: *production-database
+    APP_ORIGIN: https://${AUTOEDA_DOMAIN:?Set the public AutoEDA domain}
+  secrets: [db_ca]
+
+services:
+  db:
+    profiles: [local-db]
+
+  migrate:
+    depends_on: !reset {}
+    environment:
+      <<: *production-database
+      DB_USER: ${AUTOEDA_DB_OWNER:-autoeda_owner}
+    secrets: [db_ca]
+
+  api:
+    <<: *production-api
+
+  api-replica:
+    <<: *production-api
+
+  gateway:
+    environment:
+      SITE_ADDRESS: https://${AUTOEDA_DOMAIN:?Set the public AutoEDA domain}
+    ports: !override
+      - "80:8080"
+      - "443:8443"
+
+networks:
+  database:
+    internal: false
+
+secrets:
+  db_ca:
+    file: ${AUTOEDA_DB_CA_FILE:?Set the path to the PostgreSQL CA certificate}

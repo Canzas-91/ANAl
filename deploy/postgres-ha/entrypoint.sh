@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+: "${PATRONI_NAME:?A unique PostgreSQL node name is required}"
+PATRONI_POSTGRESQL_CONNECT_ADDRESS="$PATRONI_NAME:5432"
+PATRONI_RESTAPI_CONNECT_ADDRESS="$PATRONI_NAME:8008"
+PATRONI_SUPERUSER_PASSWORD=$(cat /run/secrets/db_owner_password)
+PATRONI_REPLICATION_PASSWORD=$(cat /run/secrets/db_replication_password)
+PATRONI_RESTAPI_USERNAME=patroni_admin
+PATRONI_RESTAPI_PASSWORD=$(cat /run/secrets/patroni_admin_password)
+: "${PATRONI_SUPERUSER_PASSWORD:?Missing PostgreSQL owner password}"
+: "${PATRONI_REPLICATION_PASSWORD:?Missing replication password}"
+: "${PATRONI_RESTAPI_PASSWORD:?Missing Patroni REST password}"
+export PATRONI_POSTGRESQL_CONNECT_ADDRESS PATRONI_RESTAPI_CONNECT_ADDRESS
+export PATRONI_SUPERUSER_PASSWORD PATRONI_REPLICATION_PASSWORD PATRONI_RESTAPI_USERNAME PATRONI_RESTAPI_PASSWORD
+
+exec patroni /etc/patroni/patroni.yaml

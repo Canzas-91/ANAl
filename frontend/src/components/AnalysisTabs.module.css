@@ -1,0 +1,43 @@
+
+
+.tabs {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid #e6e3ec;
+  margin-bottom: 23px;
+  overflow-x: auto
+}
+
+.tabs button {
+  padding: 0 0 14px;
+  background: none;
+  color: #9b94a5;
+  white-space: nowrap;
+  font-size: 12px;
+  border-bottom: 2px solid transparent
+}
+
+.tabs .selected {
+  color: #8056d6;
+  border-color: #8056d6;
+  font-weight: 600
+}
+
+.tabs button span {
+  font-size: 9px;
+  background: #f0eaf8;
+  color: #9c80be;
+  border-radius: 4px;
+  padding: 2px 5px
+}
+@media(max-width:800px){
+
+.tabs {
+  gap: 22px
+}}
+@media(max-width:500px){
+
+.tabs {
+  gap: 20px
+}}
+

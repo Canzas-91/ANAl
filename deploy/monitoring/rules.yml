@@ -1,0 +1,47 @@
+groups:
+  - name: autoeda
+    rules:
+      - record: autoeda:postgres_replay_lag_bytes
+        expr: |
+          clamp_min(
+            max by (scope) (patroni_xlog_location{job="patroni"})
+            - on (scope) group_right()
+              (patroni_xlog_replayed_location{job="patroni"} and (patroni_replica{job="patroni"} == 1)),
+            0)
+      - record: autoeda:database_route_ready
+        expr: |
+          max(
+            (haproxy_backend_active_servers{job="db-router",proxy="postgres_writer"} > bool 0)
+            or (up{job="db-router"} * 0))
+      - record: autoeda:db_unavailable_seconds_5m
+        expr: sum_over_time((1 - autoeda:database_route_ready)[5m:2s]) * 2
+      - record: autoeda:gateway_503_per_second
+        expr: sum(rate(caddy_http_request_duration_seconds_count{job="caddy",handler="headers",code="503"}[5m])) or vector(0)
+      - alert: AutoEDAWriterUnavailable
+        expr: autoeda:database_route_ready == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: No database router can reach the PostgreSQL writer.
+      - alert: AutoEDANoSynchronousReplica
+        expr: (sum(patroni_sync_standby{job="patroni"}) or vector(0)) == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: PostgreSQL writes currently have no synchronous standby.
+      - alert: AutoEDAReplicaLag
+        expr: autoeda:postgres_replay_lag_bytes > 16777216
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: The PostgreSQL replica is more than 16 MiB behind.
+      - alert: AutoEDAUnavailableResponses
+        expr: autoeda:gateway_503_per_second > 0.1
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: The gateway is returning repeated HTTP 503 responses.
